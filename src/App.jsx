@@ -4,6 +4,7 @@ import MyHero from './components/componentsFixed/Hero'
 import MyCard from './components/Card'
 import './App.css'
 import { Container } from 'react-bootstrap'
+import Footer from './components/componentsFixed/Footer'
 
 function App() {
   
@@ -15,6 +16,7 @@ function App() {
       <Container> 
         <MyCard />
       </Container>
+      <Footer/>
     </>
   )
 }
