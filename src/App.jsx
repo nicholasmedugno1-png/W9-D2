@@ -13,7 +13,7 @@ function App() {
     <>
       <MyHeader />
       <MyHero />
-      <Container> 
+      <Container as='main'> 
         <MyCard />
       </Container>
       <Footer/>
