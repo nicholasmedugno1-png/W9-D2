@@ -1,7 +1,7 @@
 
 import MyHeader from './components/componentsFixed/Header'
-import MyHero from './components/componentsFixed/Hero'
-import MyCard from './components/Card'
+import MyHero from './components/Hero'
+import SectionBook from './components/SectionBook'
 import './App.css'
 import { Container } from 'react-bootstrap'
 import Footer from './components/componentsFixed/Footer'
@@ -14,7 +14,7 @@ function App() {
       <MyHeader />
       <MyHero />
       <Container as='main'> 
-        <MyCard />
+        <SectionBook />
       </Container>
       <Footer/>
     </>
