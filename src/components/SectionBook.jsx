@@ -38,28 +38,25 @@ class SectionBook extends Component {
         });
     };
 
-    sortByTitleAsc = (books) =>
-        [...books].sort((a, b) =>
-            a.title.localeCompare(b.title, "it", { sensitivity: "base" })
-        );
-
-    sortByPriceAsc = (books) =>
-        [...books].sort((a, b) => Number(a.price) - Number(b.price));
-
-    sortByPriceDesc = (books) =>
-        [...books].sort((a, b) => Number(b.price) - Number(a.price));
+    sortBooks = (books, order) => {
+    const copy = [...books];
+if (order === "asc") {
+        return copy.sort((a, b) => Number(a.price) - Number(b.price));
+    }
+if (order === "desc") {
+        return copy.sort((a, b) => Number(b.price) - Number(a.price));
+    }
+return copy.sort((a, b) =>
+        a.title.localeCompare(b.title, "it", { sensitivity: "base" })
+    );
+};
 
     render() {
         const { priceOrder, selectValue, searchValue } = this.state;
 
         const MyArrayFilter = this.filterBooks(fantasy, selectValue, searchValue);
 
-        const sortedBooks =
-            priceOrder === "asc"
-                ? this.sortByPriceAsc(MyArrayFilter)
-                : priceOrder === "desc"
-                    ? this.sortByPriceDesc(MyArrayFilter)
-                    : this.sortByTitleAsc(MyArrayFilter);
+        const sortedBooks = this.sortBooks(MyArrayFilter, priceOrder);
 
         const numBooks = MyArrayFilter.length
         return (
@@ -75,7 +72,7 @@ class SectionBook extends Component {
                     priceOrder={priceOrder}
                     toggleState={this.toggleState}
                 />
-                <p>{numBooks} libri trovati</p>
+                <p className="text-muted">{numBooks} libri trovati</p>
                 <MyCardBook array={sortedBooks} />
             </section >
         );
