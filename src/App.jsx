@@ -12,8 +12,8 @@ function App() {
   return (
     <>
       <MyHeader />
-      <MyHero />
       <Container as='main'> 
+      <MyHero />
         <SectionBook />
       </Container>
       <Footer/>
